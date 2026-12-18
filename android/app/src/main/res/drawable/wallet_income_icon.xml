@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp" android:viewportWidth="28" android:viewportHeight="28">
+    <path android:fillColor="@color/wallet_income" android:fillAlpha="0.13" android:pathData="M14,0 A14,14 0,1 1,14,28 A14,14 0,1 1,14,0"/>
+    <path android:strokeColor="@color/wallet_income" android:strokeWidth="1.8" android:strokeLineCap="round"
+        android:pathData="M9,14 H19 M14,9 V19"/>
+</vector>

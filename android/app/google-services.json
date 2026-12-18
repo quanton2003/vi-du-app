@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "267510588967",
+    "project_id": "vi-du-ebdc1",
+    "storage_bucket": "vi-du-ebdc1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:267510588967:android:091a82c3d054987c215002",
+        "android_client_info": {
+          "package_name": "com.example.vi_du"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "267510588967-i7h5j2trq8hdmf541nommhe4omfufc62.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.vi_du",
+            "certificate_hash": "93f15ddc1d30d63db19fe0e1c796fb71d205ac54"
+          }
+        },
+        {
+          "client_id": "267510588967-47qfk3mg30rmp2aj7c7ve0drcgr8ogdq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3GocD7DfuSYd5pApJZeOAZxNC0ZYw5wI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "267510588967-47qfk3mg30rmp2aj7c7ve0drcgr8ogdq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

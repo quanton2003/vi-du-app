@@ -1,0 +1,10 @@
+<resources>
+    <color name="wallet_surface">#123C30</color>
+    <color name="wallet_ink">#FFFFFF</color>
+    <color name="wallet_muted">#A2C4B3</color>
+    <color name="wallet_brand">#D1E5D8</color>
+    <color name="wallet_income_bg">#0DFFFFFF</color>
+    <color name="wallet_expense_bg">#0DFFFFFF</color>
+    <color name="wallet_income">#BDE6C5</color>
+    <color name="wallet_expense">#E6C3A3</color>
+</resources>

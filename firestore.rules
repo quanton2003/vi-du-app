@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function googleOwner(uid) {
+      return request.auth != null && request.auth.uid == uid &&
+        request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    match /users/{uid}/wallet/head {
+      function validHead() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['epoch','revision','tag','updatedAt']) &&
+          d.epoch is string && d.epoch.matches('^[A-Za-z0-9]{20}$') &&
+          d.revision is int && d.revision >= 0 &&
+          d.tag == d.epoch + '_' + string(d.revision) && d.updatedAt == request.time;
+      }
+      function reset() {
+        return request.resource.data.revision == 0 &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/wallet/current).data.updatedAt == request.time;
+      }
+      function next() {
+        let d = request.resource.data;
+        return d.epoch == resource.data.epoch && d.revision == resource.data.revision + 1 &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/wallet/head/log/$(d.tag)).data.updatedAt == request.time;
+      }
+      allow get: if googleOwner(uid);
+      allow create: if googleOwner(uid) && validHead() && reset();
+      allow update: if googleOwner(uid) && validHead() && (reset() || next());
+      match /log/{tag} {
+        function validPatch() {
+          let d = request.resource.data;
+          let h = getAfter(/databases/$(database)/documents/users/$(uid)/wallet/head).data;
+          return d.keys().hasOnly(['tag','device','seq','body','hash','updatedAt']) &&
+            d.tag == tag && h.tag == tag && h.revision > 0 && h.updatedAt == request.time &&
+            d.updatedAt == request.time && d.device is string && d.device.matches('^[0-9]{1,20}$') &&
+            d.seq is int && d.seq > 0 && d.body is bytes && d.body.size() > 0 &&
+            d.body.size() <= 900000 && d.hash.matches('^[0-9a-f]{64}$');
+        }
+        allow get: if googleOwner(uid);
+        allow create: if googleOwner(uid) && validPatch();
+      }
+    }
+    match /users/{uid}/wallet/{slot} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com'
+          && slot in ['current', 'previous', 'backup'];
+      }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['schema','body','hash','updatedAt'])
+          && d.schema == 2 && d.body is bytes && d.body.size() > 0
+          && d.body.size() <= 900000
+          && d.hash is string && d.hash.matches('^[0-9a-f]{64}$')
+          && (d.updatedAt == request.time ||
+            (slot == 'previous' && d == get(/databases/$(database)/documents/users/$(uid)/wallet/current).data));
+      }
+      allow get: if owner();
+      // Older clients cannot replace a live base behind a revision cursor.
+      allow create, update: if owner() && valid() && (
+        slot != 'current' ||
+        !exists(/databases/$(database)/documents/users/$(uid)/wallet/head) ||
+        (getAfter(/databases/$(database)/documents/users/$(uid)/wallet/head).data.revision == 0 &&
+         getAfter(/databases/$(database)/documents/users/$(uid)/wallet/head).data.updatedAt == request.time)
+      );
+    }
+  }
+}

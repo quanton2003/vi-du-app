@@ -1,0 +1,16 @@
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:statusBarColor">#F3F8F5</item>
+        <item name="android:navigationBarColor">#F3F8F5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowSplashScreenBackground">#F3F8F5</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/vi_du</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">#F3F8F5</item>
+        <item name="android:statusBarColor">#F3F8F5</item>
+        <item name="android:navigationBarColor">#F3F8F5</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,104 @@
+<LinearLayout android:id="@+id/wallet_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_vertical" xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/wallet_surface" android:padding="10dp" android:forceDarkAllowed="false">
+    <LinearLayout android:id="@+id/header" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.88"
+        android:orientation="horizontal" android:gravity="center_vertical" >
+        <TextView android:id="@+id/brand" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:text="ví dư." android:gravity="center_vertical" android:textColor="@color/wallet_brand"
+            android:fontFamily="sans-serif-bold"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="19dp"
+            android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" android:letterSpacing="-0.035"/>
+        <ImageView android:id="@+id/eye" android:layout_width="46dp" android:layout_height="match_parent" android:scaleType="centerInside" android:src="@drawable/eye_off" android:contentDescription="Hiện số tiền"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/assets_group" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.32"
+        android:orientation="vertical" android:gravity="center_vertical" >
+        <TextView android:id="@+id/assets_label" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+            android:text="Tổng tài sản" android:gravity="bottom" android:textColor="@color/wallet_muted"
+            android:fontFamily="sans-serif"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="14dp"
+            android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+        <TextView android:id="@+id/assets_value" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3.6"
+            android:text="••••••" android:gravity="center_vertical" android:textColor="@color/wallet_ink"
+            android:fontFamily="sans-serif-medium"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="34dp"
+            android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/flows" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.42"
+        android:orientation="horizontal" android:gravity="center_vertical" >
+        <LinearLayout android:id="@+id/income_group" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center_vertical" android:layout_marginEnd="5dp" android:paddingHorizontal="10dp" android:background="@drawable/wallet_income_bg">
+            <TextView android:id="@+id/income_label" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+                android:text="Thu tháng này" android:gravity="bottom" android:textColor="@color/wallet_income"
+                android:fontFamily="sans-serif"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="13dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+            <TextView android:id="@+id/income_value" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3"
+                android:text="••••••" android:gravity="center_vertical" android:textColor="@color/wallet_income"
+                android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="21dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/expense_group" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center_vertical" android:layout_marginStart="5dp" android:paddingHorizontal="10dp" android:background="@drawable/wallet_expense_bg">
+            <TextView android:id="@+id/expense_label" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+                android:text="Chi tháng này" android:gravity="bottom" android:textColor="@color/wallet_expense"
+                android:fontFamily="sans-serif"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="13dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+            <TextView android:id="@+id/expense_value" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3"
+                android:text="••••••" android:gravity="center_vertical" android:textColor="@color/wallet_expense"
+                android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="21dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/extra" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.23"
+        android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
+        <LinearLayout android:id="@+id/debt_group" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center_vertical" android:layout_marginEnd="5dp" android:paddingHorizontal="10dp" >
+            <TextView android:id="@+id/debt_label" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+                android:text="Tổng dư nợ" android:gravity="bottom" android:textColor="@color/wallet_muted"
+                android:fontFamily="sans-serif"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="13dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+            <TextView android:id="@+id/debt_value" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3"
+                android:text="••••••" android:gravity="center_vertical" android:textColor="@color/wallet_ink"
+                android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="21dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/net_group" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center_vertical" android:layout_marginStart="5dp" android:paddingHorizontal="10dp" >
+            <TextView android:id="@+id/net_label" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+                android:text="Tài sản ròng" android:gravity="bottom" android:textColor="@color/wallet_muted"
+                android:fontFamily="sans-serif"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="13dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+            <TextView android:id="@+id/net_value" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3"
+                android:text="••••••" android:gravity="center_vertical" android:textColor="@color/wallet_ink"
+                android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="21dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.1"
+        android:orientation="horizontal" android:gravity="center_vertical" >
+        <LinearLayout android:id="@+id/add_income" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+            <ImageView android:id="@+id/income_icon" android:layout_width="26dp" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/wallet_income_icon"/>
+            <TextView android:id="@+id/income_action" android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:text="Thêm thu" android:gravity="center" android:textColor="@color/wallet_income"
+                android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="14dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" android:paddingStart="7dp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/add_expense" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="horizontal" android:gravity="center" android:baselineAligned="false">
+            <ImageView android:id="@+id/expense_icon" android:layout_width="26dp" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/wallet_expense_icon"/>
+            <TextView android:id="@+id/expense_action" android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:text="Thêm chi" android:gravity="center" android:textColor="@color/wallet_expense"
+                android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="4dp" android:autoSizeMaxTextSize="14dp"
+                android:autoSizeStepGranularity="1dp" android:maxLines="1" android:includeFontPadding="false" android:paddingStart="7dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

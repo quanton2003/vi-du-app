@@ -1,0 +1,8 @@
+<resources>
+    <string name="balance_widget">Ví Dư · Số dư 2×2</string>
+    <string name="balance_description">Xem nhanh số dư hiện tại</string>
+    <string name="totals_widget">Ví Dư · Thanh tài sản 4×1</string>
+    <string name="totals_description">Tổng tài sản và nút ẩn số tiền</string>
+    <string name="overview_widget">Ví Dư · Tổng quan 4×2</string>
+    <string name="overview_description">Theo dõi tài sản, thu chi và thêm giao dịch</string>
+</resources>
